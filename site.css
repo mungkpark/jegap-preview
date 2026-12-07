@@ -595,6 +595,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
@@ -617,6 +618,7 @@
       --tw-backdrop-opacity: initial;
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
+      --tw-ease: initial;
       --tw-content: "";
     }
   }
@@ -653,6 +655,7 @@
     --radius-xl: .5rem;
     --radius-2xl: .625rem;
     --radius-3xl: .75rem;
+    --ease-out: cubic-bezier(0, 0, .2, 1);
     --blur-md: 12px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
@@ -1377,6 +1380,10 @@
     margin-top: -68px;
   }
 
+  .mt-0 {
+    margin-top: 0;
+  }
+
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * .5);
   }
@@ -1533,8 +1540,16 @@
     aspect-ratio: 1;
   }
 
+  .h-1 {
+    height: var(--spacing);
+  }
+
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
+  }
+
+  .h-2 {
+    height: calc(var(--spacing) * 2);
   }
 
   .h-2\.5 {
@@ -1651,6 +1666,10 @@
 
   .\!w-auto {
     width: auto !important;
+  }
+
+  .w-2 {
+    width: calc(var(--spacing) * 2);
   }
 
   .w-2\.5 {
@@ -1789,8 +1808,21 @@
     flex: 1;
   }
 
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+
   .shrink-0 {
     flex-shrink: 0;
+  }
+
+  .border-collapse {
+    border-collapse: collapse;
+  }
+
+  .-translate-y-1 {
+    --tw-translate-y: calc(var(--spacing) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
   .-translate-y-1\/2 {
@@ -2170,6 +2202,10 @@
     }
   }
 
+  .border-gold {
+    border-color: var(--color-gold);
+  }
+
   .border-gold\/30 {
     border-color: #9a74344d;
   }
@@ -2196,6 +2232,10 @@
     .border-line-soft\/70 {
       border-color: color-mix(in oklab, var(--color-line-soft) 70%, transparent);
     }
+  }
+
+  .border-paper {
+    border-color: var(--color-paper);
   }
 
   .border-paper\/15 {
@@ -2230,6 +2270,10 @@
 
   .bg-gold-soft {
     background-color: var(--color-gold-soft);
+  }
+
+  .bg-ink {
+    background-color: var(--color-ink);
   }
 
   .bg-ink\/40 {
@@ -2397,6 +2441,10 @@
     padding: 0;
   }
 
+  .p-1 {
+    padding: var(--spacing);
+  }
+
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
   }
@@ -2473,8 +2521,16 @@
     padding-block: calc(var(--spacing) * 1.5) !important;
   }
 
+  .py-0 {
+    padding-block: 0;
+  }
+
   .py-0\.5 {
     padding-block: calc(var(--spacing) * .5);
+  }
+
+  .py-1 {
+    padding-block: var(--spacing);
   }
 
   .py-1\.5 {
@@ -2865,6 +2921,10 @@
     letter-spacing: var(--tracking-tight);
   }
 
+  .text-wrap {
+    text-wrap: wrap;
+  }
+
   .break-all {
     word-break: break-all;
   }
@@ -3052,6 +3112,11 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+
   .blur {
     --tw-blur: blur(8px);
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -3073,6 +3138,11 @@
 
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-filter {
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
@@ -3099,6 +3169,11 @@
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
   }
 
   .\[notifier\:mock\] {
@@ -3752,6 +3827,37 @@ summary::-webkit-details-marker {
   display: none;
 }
 
+.hero-photo {
+  background: #d9d6d2 url("jewelry/hero.webp") right -4vw center / auto 135% no-repeat;
+}
+
+.hero-photo:before {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-paper) 0%, var(--color-paper) 30%, #f3f1eed1 46%, #f3f1ee40 62%, #f3f1ee00 74%), linear-gradient(180deg, #f3f1eee6 0%, #f3f1ee00 22%);
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 767px) {
+  .hero-photo {
+    background-position: 58% bottom;
+    background-size: auto 430px;
+    background-color: var(--color-paper);
+  }
+
+  .hero-photo:before {
+    background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper) calc(100% - 370px), #f3f1ee00 calc(100% - 250px));
+  }
+
+  .hero-photo > .wrap {
+    align-items: flex-start;
+    min-height: 0;
+    padding-top: 3rem;
+    padding-bottom: 330px;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -3990,6 +4096,12 @@ summary::-webkit-details-marker {
   initial-value: 0 0 #0000;
 }
 
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
 @property --tw-blur {
   syntax: "*";
   inherits: false
@@ -4097,6 +4209,11 @@ summary::-webkit-details-marker {
 }
 
 @property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-ease {
   syntax: "*";
   inherits: false
 }
